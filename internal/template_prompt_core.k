@@ -1,4 +1,4 @@
-namespace core;
+namespace template_prompt_core;
 
 import std;
 

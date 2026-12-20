@@ -1,7 +1,7 @@
 namespace template_prompt;
 
 import std;
-import .internal.core;
+import .internal.template_prompt_core;
 
 struct Slot {
     name:  u8[..31] = "",
@@ -69,7 +69,7 @@ fn render_prompt(tpl: const u8[:], args: PromptArgs&, max_tokens: i64, out: Prom
             return 3;
         }
     }
-    let toks = core::estimate_tokens(buf.len);
+    let toks = template_prompt_core::estimate_tokens(buf.len);
     if toks > max_tokens {
         return 3;
     }
