@@ -1,6 +1,6 @@
 # k-template-prompt
 
-K0368 · 提示词模板管理 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0368 · 提示词模板管理 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 LLM 提示词模板管理与渲染，校验必填槽位 {{slot}} 完整绑定、系统/用户角色格式与 token 预算上限，拒绝未绑定槽位。
 
@@ -11,7 +11,7 @@ LLM 提示词模板管理与渲染，校验必填槽位 {{slot}} 完整绑定、
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import template_prompt;`：
 
 ```sh
-k add kense-labs/k-template-prompt --version "^0.1.0"
+k add kense-labs/k-template-prompt --version "^0.1.1"
 k lock
 k audit
 ```
