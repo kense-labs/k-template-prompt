@@ -14,5 +14,10 @@ fn main() {
     assert(rc_m == 2 && template_prompt::prompt_diagnostic(rc_m) == "missing_required_slot");
 
     assert(template_prompt::render_prompt("You are {{role}}. Do {{task}}.", args, 2, out) == 3);
+
+    // Invalid bind_slot, unclosed slot & diagnostic
+    assert(!template_prompt::bind_slot(args, "", "x"));
+    assert(template_prompt::render_prompt("Hi {{unclosed", args, 32, out) == 1);
+    assert(template_prompt::prompt_diagnostic(3) == "token_budget_exceeded");
     print("E2E OK");
 }
