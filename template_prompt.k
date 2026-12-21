@@ -30,7 +30,7 @@ fn bind_slot(args: PromptArgs&, name: const u8[:], val: const u8[:]) -> bool {
     if args.count >= 8 || name.len == 0 || name.len > 31 || val.len > 63 {
         return false;
     }
-    args.slots[args.count] = Slot { name: name, value: val };
+    args.slots[(args.count) & 7] = Slot { name: name, value: val };
     args.count += 1;
     return true;
 }
@@ -42,17 +42,17 @@ fn render_prompt(tpl: const u8[:], args: PromptArgs&, max_tokens: i64, out: Prom
     var p:      i64     = 0;
 
     while p < tpl.len {
-        if starts_with(tpl[p..], "{{") {
-            let rel = find(tpl[p + 2..], "}}");
+        if starts_with(template_prompt_core::_k_sub(tpl[..], p, tpl.len), "{{") {
+            let rel = template_prompt_core::_k_find2(template_prompt_core::_k_sub(tpl[..], p + 2, tpl.len), 125, 125);
             if rel <= 0 {
                 return 1;
             }
-            let name = trim(tpl[p + 2..p + 2 + rel]);
+            let name = trim(template_prompt_core::_k_sub(tpl[..], p + 2, p + 2 + rel));
             p = p + 4 + rel;
             var bound = false;
             for i in args.count {
-                if args.slots[i].name[..] == name {
-                    buf.append(args.slots[i].value[..]);
+                if args.slots[(i) & 7].name[..] == name {
+                    buf.append(args.slots[(i) & 7].value[..]);
                     bound = true;
                     filled += 1;
                     break;
@@ -62,7 +62,7 @@ fn render_prompt(tpl: const u8[:], args: PromptArgs&, max_tokens: i64, out: Prom
                 return 2;
             }
         } else {
-            buf.push(tpl[p]);
+            buf.push(template_prompt_core::_k_at(tpl[..], p));
             p += 1;
         }
         if buf.len > 255 {
