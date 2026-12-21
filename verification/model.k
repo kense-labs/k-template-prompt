@@ -31,4 +31,11 @@ fn main() {
             }
         }
     }
+    var a2 = template_prompt::PromptArgs { .. };
+    assert(template_prompt::bind_slot(a2, "r", "dev"));
+    var o2 = template_prompt::PromptOut { .. };
+    let rc2 = template_prompt::render_prompt("{{r}}:{{t|fast}}", a2, 16, o2);
+    let ok2 = o2.rendered[..] == "dev:fast" && template_prompt::count_slots("{{r}}:{{t|fast}}") == 2 && template_prompt::has_slot(a2, "r");
+    template_prompt::clear_slots(a2);
+    law(idx, true, rc2 == 0, ok2 && !template_prompt::has_slot(a2, "r"));
 }

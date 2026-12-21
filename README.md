@@ -8,7 +8,7 @@ English | [简体中文](README.zh-CN.md)
 
 ## Overview
 
-LLM 提示词模板管理与渲染，校验必填槽位 {{slot}} 完整绑定、系统/用户角色格式与 token 预算上限，拒绝未绑定槽位。
+LLM prompt template manager supporting `{{slot}}` binding, `{{slot|default}}` fallback values, token budget enforcement (`estimate_tokens`), `count_slots`, `has_slot`, and `clear_slots`.
 
 ## Architecture
 

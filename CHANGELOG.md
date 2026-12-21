@@ -2,6 +2,16 @@
 
 All notable changes to `k-template-prompt` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-22
+
+### Added
+- Support for `{{slot|default}}` fallback values in `render_prompt`.
+- Added `clear_slots`, `has_slot`, `count_slots`, and `estimate_tokens`.
+- In-place slot update in `bind_slot` when a slot name is already bound.
+
+### Changed
+- Replaced heap output buffer with stack-allocated `u8[..255]` and direct delimiter scanning.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

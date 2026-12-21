@@ -3,8 +3,13 @@
 建议导入名为 `template_prompt`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-render_prompt(input, options) -> Result
-prompt_diagnostic(error) -> Diagnostic
+bind_slot(args: PromptArgs&, name: const u8[:], val: const u8[:]) -> bool
+has_slot(args: PromptArgs&, name: const u8[:]) -> bool
+clear_slots(args: PromptArgs&)
+count_slots(tpl: const u8[:]) -> i64
+estimate_tokens(byte_len: i64) -> i64
+render_prompt(tpl: const u8[:], args: PromptArgs&, max_tokens: i64, out: PromptOut&) -> i64
+prompt_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |

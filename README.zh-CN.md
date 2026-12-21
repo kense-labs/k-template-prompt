@@ -8,7 +8,7 @@
 
 ## 功能简介
 
-LLM 提示词模板管理与渲染，校验必填槽位 {{slot}} 完整绑定、系统/用户角色格式与 token 预算上限，拒绝未绑定槽位。
+LLM 提示词模板管理与渲染，支持必填槽位 `{{slot}}` 与默认值 `{{slot|default}}`、token 预算上限（`estimate_tokens`），并提供 `count_slots`、`has_slot` 与 `clear_slots`。
 
 ## 架构设计
 
