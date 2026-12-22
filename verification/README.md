@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `b04beaec482962f45d00fb9845a2542b84a02b9e`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `2d158efff0c844e358ecd13b42ba1ffef70aa13e`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为LLM 提示词模板管理与渲染，校验必填槽位 {{slot}} 完整绑定、系统/用户角色格式与 token 预算上限，拒绝未绑定槽位。
-- [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 1 个，为假的有 15 个。
+- [独立判据及枚举](model.k) 生成 17 个观察值，期望为真的有 2 个，为假的有 15 个。
 - 输入边界为覆盖所有槽位已绑定/缺失槽位、未闭合槽位与最大字符/token 预算共 32 组样本。
-- 契约文件 SHA-256 为 `af6758e4a1237eb6140db4a255408100e1f16a9b7d1755f2546181057ad4c6d2`。
+- 契约文件 SHA-256 为 `b077e04be4f54342b5e376e83b5e27f91d1b4513af0d65073e8ed9abab0aa552`。
 
 ## 结果
 
 ```text
-states: 31 generated, 16 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=15 Evaluate=15
-VERDICT: PASS
 states: 33 generated, 17 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=16 Evaluate=16
+VERDICT: PASS
+states: 35 generated, 18 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=17 Evaluate=17
 VERDICT: PASS
 ```
 
